@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الاتصالات الإدارية</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اتصالات فرقان">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2b1b16">
+<style>
+  html, body { margin:0; height:100%; background:#2b1b16; color:#fff; font-family:Tahoma,Arial,sans-serif; }
+  #frame { position:fixed; inset:0; width:100%; height:100%; border:0; background:#2b1b16; padding-top:env(safe-area-inset-top); box-sizing:border-box; display:none; }
+  #direct { position:fixed; bottom:calc(6px + env(safe-area-inset-bottom)); left:6px; z-index:5; font-size:11px; color:#c9b0a0; background:rgba(0,0,0,.35); padding:3px 8px; border-radius:10px; text-decoration:none; display:none; }
+  #home { display:none; text-align:center; padding:56px 22px; max-width:420px; margin:0 auto; }
+  #home img { width:110px; height:110px; border-radius:26px; background:#fff; padding:10px; box-sizing:border-box; }
+  h1 { font-size:24px; margin:18px 0 6px; }
+  p { color:#e8d5c8; line-height:1.9; margin:6px 0; }
+  .btn { display:block; width:100%; box-sizing:border-box; border:0; border-radius:30px; padding:15px; font-size:17px; font-family:inherit; text-decoration:none; margin-top:14px; cursor:pointer; }
+  .main { background:#b5502f; color:#fff; }
+  .alt { background:transparent; color:#fff; border:1.5px solid #8a6a5c; }
+  .box { display:none; background:#3a2a24; border-radius:16px; padding:14px; margin-top:16px; text-align:right; line-height:2; font-size:15px; }
+</style>
+</head>
+<body>
+<iframe id="frame" title="الاتصالات الإدارية" allow="clipboard-write"></iframe>
+<a id="direct" href="#">فتح مباشرة</a>
+<div id="home">
+  <img src="icon-512.png" alt="شعار الفرقان">
+  <h1>الاتصالات الإدارية</h1>
+  <p>مدارس الفرقان الأهلية</p>
+  <button class="btn main" id="install">تثبيت التطبيق على الجوال</button>
+  <a class="btn alt" id="open" href="#">فتح المنصة الآن</a>
+  <div class="box" id="ios">للتثبيت على الآيفون من Safari:<br>١. اضغط زر المشاركة <b>⬆︎</b> أسفل الشاشة<br>٢. اختر <b>إضافة إلى الشاشة الرئيسية</b><br>٣. اضغط <b>إضافة</b></div>
+  <div class="box" id="and">للتثبيت على الأندرويد من Chrome:<br>١. اضغط القائمة <b>⋮</b> أعلى الشاشة<br>٢. اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b></div>
+</div>
+<script>
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbw-YxZUP8y0mXpTUD5HYUjh5Jd1El8gUoKm5VP9-1TknFpAv5yW67QhcJD5NHXhyQxJ6A/exec';
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var deferred = null;
+  document.getElementById('open').href = APP_URL;
+  document.getElementById('direct').href = APP_URL;
+  if (standalone) {
+    var f = document.getElementById('frame');
+    f.src = APP_URL; f.style.display = 'block';
+    document.getElementById('direct').style.display = 'block';
+  } else {
+    document.getElementById('home').style.display = 'block';
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    document.getElementById('install').addEventListener('click', function () {
+      if (deferred) { deferred.prompt(); deferred = null; return; }
+      document.getElementById(isIOS ? 'ios' : 'and').style.display = 'block';
+    });
+  }
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+</script>
+</body>
+</html>
