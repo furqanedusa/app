@@ -6,16 +6,30 @@
 <title>الاتصالات الإدارية</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="اتصالات فرقان">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-  html, body { margin:0; height:100%; background:#2b1b16; }
-  iframe { position:fixed; inset:0; width:100%; height:100%; border:0; padding-top:env(safe-area-inset-top); box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:#2b1b16; color:#fff; font-family:Tahoma,Arial,sans-serif; text-align:center; }
+  .w { padding:60px 24px; }
+  img { width:110px; border-radius:24px; background:#fff; padding:10px; }
+  a.b { display:inline-block; margin-top:24px; background:#b5502f; color:#fff; padding:14px 30px; border-radius:30px; text-decoration:none; font-size:18px; }
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbw-YxZUP8y0mXpTUD5HYUjh5Jd1El8gUoKm5VP9-1TknFpAv5yW67QhcJD5NHXhyQxJ6A/exec" title="الاتصالات الإدارية"></iframe>
+<div class="w">
+  <img src="icon-192.png" alt="">
+  <h2>الاتصالات الإدارية</h2>
+  <p id="m">جارٍ فتح المنصة...</p>
+  <a class="b" id="go" href="https://script.google.com/macros/s/AKfycbw-YxZUP8y0mXpTUD5HYUjh5Jd1El8gUoKm5VP9-1TknFpAv5yW67QhcJD5NHXhyQxJ6A/exec">فتح المنصة</a>
+</div>
+<script>
+  if (location.search.indexOf('install') < 0) {
+    location.replace(document.getElementById('go').href);
+  } else {
+    document.getElementById('m').textContent = 'وضع التثبيت: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية';
+  }
+</script>
 </body>
 </html>
