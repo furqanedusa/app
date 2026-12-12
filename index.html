@@ -29,35 +29,12 @@
 <body>
 <iframe id="frame" title="الاتصالات الإدارية" allow="clipboard-write"></iframe>
 <a id="direct" href="#">فتح مباشرة</a>
-<div id="home">
-  <img src="icon-512.png" alt="شعار الفرقان">
-  <h1>الاتصالات الإدارية</h1>
-  <p>مدارس الفرقان الأهلية</p>
-  <button class="btn main" id="install">تثبيت التطبيق على الجوال</button>
-  <a class="btn alt" id="open" href="#">فتح المنصة الآن</a>
-  <div class="box" id="ios">للتثبيت على الآيفون من Safari:<br>١. اضغط زر المشاركة <b>⬆︎</b> أسفل الشاشة<br>٢. اختر <b>إضافة إلى الشاشة الرئيسية</b><br>٣. اضغط <b>إضافة</b></div>
-  <div class="box" id="and">للتثبيت على الأندرويد من Chrome:<br>١. اضغط القائمة <b>⋮</b> أعلى الشاشة<br>٢. اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b></div>
-</div>
 <script>
   var APP_URL = 'https://script.google.com/macros/s/AKfycbw-YxZUP8y0mXpTUD5HYUjh5Jd1El8gUoKm5VP9-1TknFpAv5yW67QhcJD5NHXhyQxJ6A/exec';
-  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  var ua = navigator.userAgent || '';
-  var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var deferred = null;
-  document.getElementById('open').href = APP_URL;
-  document.getElementById('direct').href = APP_URL;
-  if (standalone) {
-    var f = document.getElementById('frame');
-    f.src = APP_URL; f.style.display = 'block';
-    document.getElementById('direct').style.display = 'block';
-  } else {
-    document.getElementById('home').style.display = 'block';
-    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
-    document.getElementById('install').addEventListener('click', function () {
-      if (deferred) { deferred.prompt(); deferred = null; return; }
-      document.getElementById(isIOS ? 'ios' : 'and').style.display = 'block';
-    });
-  }
+  var f = document.getElementById('frame');
+  f.src = APP_URL; f.style.display = 'block';
+  var d = document.getElementById('direct');
+  d.href = APP_URL; d.style.display = 'block';
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 </script>
 </body>
